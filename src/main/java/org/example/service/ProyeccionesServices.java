@@ -1,6 +1,8 @@
 package org.example.service;
 
 import org.example.model.proyecciones;
+import org.example.repository.Conexion;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;

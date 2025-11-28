@@ -1,7 +1,7 @@
 package org.example.service;
 
 import org.example.model.peliculas; // tu clase del modelo
-import org.example.service.Conexion; // tu clase conexion dentro del paquete service
+import org.example.repository.Conexion; // tu clase conexion dentro del paquete service
 
 import java.sql.*;
 import java.util.ArrayList;
