@@ -2,7 +2,14 @@ package org.example.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "empleados")
 public class Empleado {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     private int idEmpleado;
     private String nombre;
