@@ -14,7 +14,6 @@ public class Entradas {
     @ManyToOne
     @JoinColumn(name = "id_proyeccion", nullable = false)
     private proyecciones proyeccion;
-    private Integer idProyeccion;
     private String asiento;
     private double precio;
     private LocalDateTime fechaCompra;
@@ -85,11 +84,4 @@ public class Entradas {
         this.metodoPago = metodoPago;
     }
 
-    public Integer getId_Proyeccion(){
-        return  idProyeccion;
-    }
-    public void setIdProyeccion(Integer idProyeccion){
-        this.idProyeccion = idProyeccion;
-    }
 }
-

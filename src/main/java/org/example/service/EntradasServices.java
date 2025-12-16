@@ -23,6 +23,9 @@ public class EntradasServices {
     public Entradas comprarEntrada(int idProyeccion, String asiento, double precio, String metodoPago) {
         proyecciones proy = proyeccionesRepository.findById(idProyeccion)
                 .orElseThrow(() -> new RuntimeException("Proyección no encontrada"));
+        if (entradasRepository.existsByProyeccion_idProyeccionAndAsiento(idProyeccion, asiento)) {
+            throw new RuntimeException("Ese asiento no esta disponible");
+        }
 
         if (proy.getAsientosDisponibles() <= 0) {
             throw new RuntimeException("No quedan asientos disponibles");
@@ -60,5 +63,29 @@ public class EntradasServices {
     public Entradas obtenerPorId(int id) {
         return entradasRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Entrada no encontrada"));
+    }
+
+    public Entradas actualizarEntrada(int idEntrada,
+                                      String asiento,
+                                      double precio,
+                                      String metodoPago) {
+
+        Entradas entrada = entradasRepository.findById(idEntrada)
+                .orElseThrow(() -> new RuntimeException("Entrada no encontrada")); // busca entrada
+
+        if (!entrada.isActiva()) {
+            throw new RuntimeException("No se puede actualizar una entrada devuelta");
+        }
+
+        if (entradasRepository.existsByProyeccion_idProyeccionAndAsiento(
+                entrada.getProyeccion().getIdProyeccion(), asiento)) {
+            throw new RuntimeException("Asiento ya ocupado"); // evita duplicados
+        }
+
+        entrada.setAsiento(asiento);
+        entrada.setPrecio(precio);
+        entrada.setMetodoPago(metodoPago);
+
+        return entradasRepository.save(entrada);
     }
 }

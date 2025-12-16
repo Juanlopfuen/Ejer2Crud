@@ -5,5 +5,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface EntradasRepository extends JpaRepository<Entradas, Integer> {
-    boolean existsByIdProyeccionAndAsiento(Integer idProyeccion,String asiento);
+    boolean existsByProyeccion_idProyeccionAndAsiento(Integer idProyeccion,String asiento);
 }
