@@ -27,6 +27,15 @@ public class EntradasController {
 
         return entradasService.devolverEntrada(idEntrada);
     }
+
+    @PutMapping("/actualizar/{idEntrada}")
+    public Entradas actualizarEntrada(@PathVariable int idEntrada,
+                                      @RequestParam String asiento,
+                                      @RequestParam double precio,
+                                      @RequestParam String metodoPago) {
+        return entradasService.actualizarEntrada(idEntrada, asiento, precio, metodoPago);
+    }
+
     @GetMapping
 
     public List<Entradas> listar() {
