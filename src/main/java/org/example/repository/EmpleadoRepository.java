@@ -1,9 +1,9 @@
 package org.example.repository;
 
 import org.example.model.Empleado;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface EmpleadoRepository extends JpaRepository<Empleado, Integer> {
+public interface EmpleadoRepository extends MongoRepository<Empleado, Integer> {
 }

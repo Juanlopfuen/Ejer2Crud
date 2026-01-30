@@ -1,17 +1,19 @@
 package org.example.model;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 import java.time.LocalDate;
 
-import jakarta.persistence.*;
-
-@Entity
-@Table(name = "empleados")
+// CAMBIO 1: @Entity se cambia por @Document
+// "collection" es el nombre de la carpeta en Compass
+@Document(collection = "Empleados")
 public class Empleado {
 
+    // CAMBIO 2: Usamos @Id de Spring Data, no de Jakarta Persistence
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idEmpleado; // Ojo: MongoDB no autoincrementa 'int' automáticamente como SQL
 
-    private int idEmpleado;
     private String nombre;
     private String puesto;
     private String tipoJornada;
@@ -25,7 +27,7 @@ public class Empleado {
     public Empleado() {
     }
 
-    // Constructor sin ID (para insertar)
+    // Constructor sin ID
     public Empleado(String nombre, String puesto, String tipoJornada, String email, String telefono,
                     LocalDate fechaContratacion, double salarioHora, boolean activo) {
         this.nombre = nombre;
@@ -52,78 +54,33 @@ public class Empleado {
         this.activo = activo;
     }
 
-    // Getters y Setters
-    public int getIdEmpleado() {
-        return idEmpleado;
-    }
+    // Getters y Setters (Iguales que antes)
+    public int getIdEmpleado() { return idEmpleado; }
+    public void setIdEmpleado(int idEmpleado) { this.idEmpleado = idEmpleado; }
 
-    public void setIdEmpleado(int idEmpleado) {
-        this.idEmpleado = idEmpleado;
-    }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
 
-    public String getNombre() {
-        return nombre;
-    }
+    public String getPuesto() { return puesto; }
+    public void setPuesto(String puesto) { this.puesto = puesto; }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
+    public String getTipoJornada() { return tipoJornada; }
+    public void setTipoJornada(String tipoJornada) { this.tipoJornada = tipoJornada; }
 
-    public String getPuesto() {
-        return puesto;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setPuesto(String puesto) {
-        this.puesto = puesto;
-    }
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
 
-    public String getTipoJornada() {
-        return tipoJornada;
-    }
+    public LocalDate getFechaContratacion() { return fechaContratacion; }
+    public void setFechaContratacion(LocalDate fechaContratacion) { this.fechaContratacion = fechaContratacion; }
 
-    public void setTipoJornada(String tipoJornada) {
-        this.tipoJornada = tipoJornada;
-    }
+    public double getSalarioHora() { return salarioHora; }
+    public void setSalarioHora(double salarioHora) { this.salarioHora = salarioHora; }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getTelefono() {
-        return telefono;
-    }
-
-    public void setTelefono(String telefono) {
-        this.telefono = telefono;
-    }
-
-    public LocalDate getFechaContratacion() {
-        return fechaContratacion;
-    }
-
-    public void setFechaContratacion(LocalDate fechaContratacion) {
-        this.fechaContratacion = fechaContratacion;
-    }
-
-    public double getSalarioHora() {
-        return salarioHora;
-    }
-
-    public void setSalarioHora(double salarioHora) {
-        this.salarioHora = salarioHora;
-    }
-
-    public boolean isActivo() {
-        return activo;
-    }
-
-    public void setActivo(boolean activo) {
-        this.activo = activo;
-    }
+    public boolean isActivo() { return activo; }
+    public void setActivo(boolean activo) { this.activo = activo; }
 
     @Override
     public String toString() {
